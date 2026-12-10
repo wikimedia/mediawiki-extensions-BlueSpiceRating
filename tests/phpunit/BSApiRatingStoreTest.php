@@ -59,6 +59,7 @@ class BSApiRatingStoreTest extends BSApiExtJSStoreTestBase {
 				'rat_ref' => $oTitle->getArticleId(),
 				'rat_reftype' => 'article',
 				'rat_userid' => $oUserSysop->getID(),
+				'rat_actor' => $oUserSysop->getActorId(),
 				'rat_userip' => $oUserSysop->getName(),
 				'rat_value' => 4
 			],
@@ -71,6 +72,7 @@ class BSApiRatingStoreTest extends BSApiExtJSStoreTestBase {
 				'rat_ref' => $oTitle->getArticleId(),
 				'rat_reftype' => 'article',
 				'rat_userid' => $oUserUploader->getID(),
+				'rat_actor' => $oUserUploader->getActorId(),
 				'rat_userip' => $oUserUploader->getName(),
 				'rat_value' => 2
 			],
@@ -84,6 +86,7 @@ class BSApiRatingStoreTest extends BSApiExtJSStoreTestBase {
 				'rat_ref' => $oNewTitle->getArticleId(),
 				'rat_reftype' => 'article',
 				'rat_userid' => $oUserSysop->getID(),
+				'rat_actor' => $oUserSysop->getActorId(),
 				'rat_userip' => $oUserSysop->getName(),
 				'rat_value' => 5
 			],

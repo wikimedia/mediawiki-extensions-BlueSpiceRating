@@ -7,6 +7,7 @@ class Record extends \MWStake\MediaWiki\Component\DataStore\Record {
 	public const REFTYPE = 'rat_reftype';
 	public const REF = 'rat_ref';
 	public const USERID = 'rat_userid';
+	public const ACTOR = 'rat_actor';
 	public const USERIP = 'rat_userip';
 	public const VALUE = 'rat_value';
 	public const CREATED = 'rat_created';

@@ -7,6 +7,7 @@ CREATE TABLE bs_rating (
   rat_reftype VARCHAR(13) DEFAULT 'article' NOT NULL,
   rat_ref VARCHAR(33) DEFAULT '0' NOT NULL,
   rat_userid SMALLINT DEFAULT NULL,
+  rat_actor BIGINT DEFAULT 0 NOT NULL,
   rat_userip VARCHAR(15) DEFAULT NULL,
   rat_value SMALLINT DEFAULT 0 NOT NULL,
   rat_created VARCHAR(14) DEFAULT '' NOT NULL,
@@ -23,3 +24,5 @@ CREATE INDEX rat_userip ON bs_rating (rat_userip);
 CREATE INDEX rat_ref ON bs_rating (rat_ref);
 
 CREATE INDEX rat_reftype ON bs_rating (rat_reftype);
+
+CREATE INDEX rat_actor ON bs_rating (rat_actor);

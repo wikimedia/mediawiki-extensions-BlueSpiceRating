@@ -40,6 +40,15 @@
 				}
 			},
 			{
+				"name": "rat_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
 				"name": "rat_userip",
 				"type": "string",
 				"options": {
@@ -118,6 +127,13 @@
 				"name": "rat_reftype",
 				"columns": [
 					"rat_reftype"
+				],
+				"unique": false
+			},
+			{
+				"name": "rat_actor",
+				"columns": [
+					"rat_actor"
 				],
 				"unique": false
 			}

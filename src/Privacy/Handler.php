@@ -43,12 +43,17 @@ class Handler implements IPrivacyHandler {
 	public function delete( User $userToDelete, User $deletedUser ) {
 		$this->anonymize( $userToDelete->getName(), $deletedUser->getName() );
 
-		$this->db->update(
-			'bs_rating',
-			[ 'rat_userid' => $deletedUser->getId() ],
-			[ 'rat_userid' => $userToDelete->getId() ],
-			__METHOD__
-		);
+		if ( $userToDelete->getActorId() ) {
+			$this->db->update(
+				'bs_rating',
+				[
+					'rat_userid' => $deletedUser->getId(),
+					'rat_actor' => $deletedUser->getActorId()
+				],
+				[ 'rat_actor' => $userToDelete->getActorId() ],
+				__METHOD__
+			);
+		}
 
 		return Status::newGood();
 	}

@@ -326,6 +326,12 @@ class RatingItem implements \JsonSerializable {
 				Record::SUBTYPE => $this->getSubType(),
 				Record::REFTYPE => $this->getRefType(),
 				Record::USERID => $owner->getId(),
+				Record::ACTOR => $owner->isRegistered()
+					? MediaWikiServices::getInstance()->getActorNormalization()->acquireActorId(
+						$owner,
+						MediaWikiServices::getInstance()->getConnectionProvider()->getPrimaryDatabase()
+					)
+					: 0,
 				Record::USERIP => $owner->getName(),
 			] ),
 		] ) );

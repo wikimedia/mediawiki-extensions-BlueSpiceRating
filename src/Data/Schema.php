@@ -31,6 +31,11 @@ class Schema extends \MWStake\MediaWiki\Component\DataStore\Schema {
 				self::SORTABLE => true,
 				self::TYPE => FieldType::INT
 			],
+			Record::ACTOR => [
+				self::FILTERABLE => true,
+				self::SORTABLE => true,
+				self::TYPE => FieldType::INT
+			],
 			Record::USERIP => [
 				self::FILTERABLE => true,
 				self::SORTABLE => true,

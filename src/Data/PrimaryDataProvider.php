@@ -35,11 +35,12 @@ class PrimaryDataProvider implements IPrimaryDataProvider {
 		$this->data = [];
 
 		$res = $this->db->select(
-			'bs_rating',
-			'*',
+			[ 'bs_rating', 'actor' ],
+			[ 'bs_rating.*', 'actor_user' ],
 			$this->makePreFilterConds( $params ),
 			__METHOD__,
-			$this->makePreOptionConds( $params )
+			$this->makePreOptionConds( $params ),
+			[ 'actor' => [ 'LEFT JOIN', 'actor_id = ' . Record::ACTOR ] ]
 		);
 		foreach ( $res as $row ) {
 			$this->appendRowToData( $row );
@@ -100,7 +101,8 @@ class PrimaryDataProvider implements IPrimaryDataProvider {
 			Record::ID => $row->{Record::ID},
 			Record::REFTYPE => $row->{Record::REFTYPE},
 			Record::REF => $row->{Record::REF},
-			Record::USERID => $row->{Record::USERID},
+			Record::USERID => $this->getUserIdFromRow( $row ),
+			Record::ACTOR => $row->{Record::ACTOR},
 			Record::USERIP => $row->{Record::USERIP},
 			Record::VALUE => $row->{Record::VALUE},
 			Record::CREATED => $row->{Record::CREATED},
@@ -108,5 +110,18 @@ class PrimaryDataProvider implements IPrimaryDataProvider {
 			Record::SUBTYPE => $row->{Record::SUBTYPE},
 			Record::CONTEXT => $row->{Record::CONTEXT},
 		] );
+	}
+
+	/**
+	 * User ID is derived from the actor, falls back to the legacy column for
+	 * rows that are not yet migrated
+	 * @param \stdClass $row
+	 * @return int|null
+	 */
+	protected function getUserIdFromRow( $row ) {
+		if ( (int)$row->{Record::ACTOR} > 0 && $row->actor_user !== null ) {
+			return (int)$row->actor_user;
+		}
+		return $row->{Record::USERID};
 	}
 }

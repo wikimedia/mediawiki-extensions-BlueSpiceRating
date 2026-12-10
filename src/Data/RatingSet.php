@@ -58,6 +58,7 @@ class RatingSet extends ResultSet {
 		array_walk( $ratings, static function ( Record $record ) use ( &$ratingsCopy ) {
 			$recordCopy = clone $record;
 			$recordCopy->set( Record::USERID, 0 );
+			$recordCopy->set( Record::ACTOR, 0 );
 			$recordCopy->set( Record::USERIP, '' );
 			$ratingsCopy[] = &$recordCopy;
 		} );
@@ -155,8 +156,9 @@ class RatingSet extends ResultSet {
 			$ratings = $this->getRatings( $context );
 		}
 		$rules = [];
-		if ( $user->getId() > 0 ) {
-			$rules[Record::USERID] = $user->getId();
+		if ( $user->isRegistered() ) {
+			// Users without an actor cannot have ratings; -1 never matches
+			$rules[Record::ACTOR] = $user->getActorId() ?: -1;
 		} else {
 			$rules[Record::USERIP] = $user->getName();
 		}

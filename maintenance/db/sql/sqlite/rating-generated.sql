@@ -7,6 +7,7 @@ CREATE TABLE /*_*/bs_rating (
   rat_reftype VARCHAR(13) DEFAULT 'article' NOT NULL,
   rat_ref VARCHAR(33) DEFAULT '0' NOT NULL,
   rat_userid SMALLINT UNSIGNED DEFAULT NULL,
+  rat_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   rat_userip VARCHAR(15) DEFAULT NULL,
   rat_value SMALLINT DEFAULT 0 NOT NULL,
   rat_created VARCHAR(14) DEFAULT '' NOT NULL,
@@ -22,3 +23,5 @@ CREATE INDEX rat_userip ON /*_*/bs_rating (rat_userip);
 CREATE INDEX rat_ref ON /*_*/bs_rating (rat_ref);
 
 CREATE INDEX rat_reftype ON /*_*/bs_rating (rat_reftype);
+
+CREATE INDEX rat_actor ON /*_*/bs_rating (rat_actor);
