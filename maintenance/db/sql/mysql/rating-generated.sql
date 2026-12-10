@@ -7,6 +7,7 @@ CREATE TABLE /*_*/bs_rating (
   rat_reftype VARCHAR(13) DEFAULT 'article' NOT NULL,
   rat_ref VARCHAR(33) DEFAULT '0' NOT NULL,
   rat_userid SMALLINT UNSIGNED DEFAULT NULL,
+  rat_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   rat_userip VARCHAR(15) DEFAULT NULL,
   rat_value SMALLINT DEFAULT 0 NOT NULL,
   rat_created VARCHAR(14) DEFAULT '' NOT NULL,
@@ -17,5 +18,6 @@ CREATE TABLE /*_*/bs_rating (
   INDEX rat_userip (rat_userip),
   INDEX rat_ref (rat_ref),
   INDEX rat_reftype (rat_reftype),
+  INDEX rat_actor (rat_actor),
   PRIMARY KEY(rat_id)
 ) /*$wgDBTableOptions*/;

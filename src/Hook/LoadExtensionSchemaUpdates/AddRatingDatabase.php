@@ -3,6 +3,7 @@
 namespace BlueSpice\Rating\Hook\LoadExtensionSchemaUpdates;
 
 use BlueSpice\Hook\LoadExtensionSchemaUpdates;
+use PopulateBSRatingActor;
 
 class AddRatingDatabase extends LoadExtensionSchemaUpdates {
 	/**
@@ -16,6 +17,12 @@ class AddRatingDatabase extends LoadExtensionSchemaUpdates {
 			'bs_rating',
 			"$dir/maintenance/db/sql/$dbType/rating-generated.sql"
 		);
+		$this->updater->addExtensionField(
+			'bs_rating',
+			'rat_actor',
+			"$dir/maintenance/db/sql/$dbType/bs_rating_actor_patch-generated.sql"
+		);
+		$this->updater->addPostDatabaseUpdateMaintenance( PopulateBSRatingActor::class );
 
 		if ( $dbType == 'mysql' ) {
 			$this->updater->addExtensionField(
